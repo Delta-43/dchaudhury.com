@@ -1,6 +1,6 @@
 ---
 label: Bioinformatics
-order: 3
+order: 4
 title: Bioinformatician
 description: CV of Debadeep Chaudhury, bioinformatician in Warsaw. 5 years of research programming on multi-terabyte sequencing data, comparative primate genomics and 3 co-authored papers.
 summary: 5 years of research programming as a bioinformatician. I built pipelines and databases for multi-terabyte sequencing data from human, chimpanzee and macaque cells, and I co-authored 3 papers, in Cell Stem Cell, Nature Cell Biology and Nature Communications.
@@ -40,7 +40,7 @@ Bengaluru · Aug 2020 – Jul 2021 · Lab of Prof. Kaustuv Sanyal
 Warsaw · Jan 2026 – present
 
 - **Functional Genomics Guides:** teaching guides and Snakemake pipelines for RNA-seq, ATAC-seq, ChIP-seq, Hi-C and scRNA-seq with a cross-species module. Every R block runs on public data (R 4.5, Bioconductor 3.22). The `rnaseq` and `chip_atac` pipelines run end to end on simulated data and recovered 40 of 40 simulated peaks.
-- Software projects and 4 hackathons as team manager (3rd place, 1st in track, top 10 in track twice). See the [Software CV](/cv/software).
+- Software projects and 5 hackathons as team manager (3rd place, 1st in track, top 5 in track, top 10 in track twice). See the [Software CV](/cv/software).
 
 ## Publications
 
