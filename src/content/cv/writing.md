@@ -1,6 +1,6 @@
 ---
 label: Writing
-order: 5
+order: 6
 title: English language specialist
 description: CV of Debadeep Chaudhury, English language specialist in Warsaw. C2 English (EF SET), plain-English technical writing, scientific co-authorship and published fiction.
 summary: English at C2 (EF SET 75/100). I write plain-English technical documents, co-authored 3 scientific papers, and have published an ebook and poetry.
@@ -33,15 +33,15 @@ pdf: DChaudhury_CV_Writing.pdf
 
 ### Workshop instructor (volunteer), 42 Warsaw
 
-29 Sept 2026
+Sept – Nov 2026
 
-- Designed and taught a workshop on AI-assisted development for 12 participants, and wrote its handout, slides and poster.
+- Designed and taught 2 workshops on AI-assisted development, for 12 and 15+ people, and wrote their handouts, team guide, slides and posters.
 
 ### Independent Software Developer
 
 Warsaw · Jan 2026 – present
 
-- My own software projects, and team manager at 4 hackathons in 2026. See the [Software CV](/cv/software).
+- My own software projects, and team manager at 5 hackathons in 2026. See the [Software CV](/cv/software).
 
 ### Bioinformatician, Doctoral Researcher, Nencki Institute of Experimental Biology
 

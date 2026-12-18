@@ -1,9 +1,9 @@
 ---
 label: Teaching
-order: 4
+order: 5
 title: Teacher of computer science and science
 description: CV of Debadeep Chaudhury, teacher of computer science and science in Warsaw. Workshop instructor, IGCSE Computer Science tutor, intern supervisor and author of open genomics teaching guides.
-summary: I teach programming and science in plain words. I designed and taught a coding workshop for 12 people at 42 Warsaw, tutored 2 students in IGCSE Computer Science, supervised 4 research interns, and wrote open teaching guides for genomics.
+summary: I teach programming and science in plain words. I designed and taught 2 coding workshops at 42 Warsaw, for 12 and 15+ people, tutored 2 students in IGCSE Computer Science, supervised 4 research interns, and wrote open teaching guides for genomics.
 pdf: DChaudhury_CV_Teaching.pdf
 ---
 
@@ -11,10 +11,11 @@ pdf: DChaudhury_CV_Teaching.pdf
 
 ### Workshop instructor (volunteer), 42 Warsaw
 
-Warsaw · 29 Sept 2026
+Warsaw · Sept – Nov 2026
 
 - Designed and taught the Guided Coding Workshop for 12 participants: AI-assisted development at three levels (web chat, then an editor with memory files, then command-line agents). We built one FastAPI and React weather dashboard three times.
 - Wrote the participant handout, slides, poster and a setup guide for free tools. The materials are on GitHub under CC BY-NC 4.0.
+- Designed and presented a follow-up, the Co-operative Coding Workshop, for 15+ attendees: a volunteer and I built a live quiz on stage, each with our own AI agent, while the room predicted, voted and played the result on their phones. I wrote the team guide, slides and poster.
 
 ### Private tutor, IGCSE Computer Science
 
@@ -33,13 +34,13 @@ Sept 2026
 Warsaw · Jan 2022 – present
 
 - I run a board-game community of 100+ members. We meet every Friday, with 8 to 20 people each time.
-- I built the community's Discord bot in Python. It handles meetup sign-ups, reminders and onboarding for new members.
+- I built the community's Discord bot in Python. The whole community uses it for meetup sign-ups, reminders and onboarding for new members.
 
-### Team manager, 4 hackathons
+### Team manager, 5 hackathons
 
 2026
 
-- Managed teams of 2, 3 and 5 people: 3rd place at 42 Warsaw Hacks, 1st in Track B and 2nd overall at Codaro Coding Challenge II, top 10 in the Artificial Intelligence track at HackYeah 2026, and top 10 in Challenge 1 at the Warsaw Open Data Hackathon 2026.
+- Managed teams of 2 to 6 people: top 5 in the Radar Innowacji track at HackNation 2026, 3rd place at 42 Warsaw Hacks, 1st in Track B and 2nd overall at Codaro Coding Challenge II, top 10 in the Artificial Intelligence track at HackYeah 2026, and top 10 in Challenge 1 at the Warsaw Open Data Hackathon 2026.
 
 ## Experience
 
