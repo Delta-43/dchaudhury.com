@@ -45,7 +45,9 @@ export async function play(make: (colour: () => PageColour, redraw: () => void) 
         const view = portrait.matches ? tallest.offsetHeight : root.clientHeight;
         const wanted = [root.clientWidth, view, field.top, portrait.matches, devicePixelRatio].join();
         if (wanted !== size) {
-          await field.resize(root.clientWidth, view - field.top, portrait.matches, rail.offsetHeight);
+          // On a phone the bar is at the end of the page and hides nothing.
+          const covered = getComputedStyle(rail).position === 'fixed' ? rail.offsetHeight : 0;
+          await field.resize(root.clientWidth, view - field.top, portrait.matches, covered);
           if (portrait.matches) tear(field.cell);
           size = wanted;
         }

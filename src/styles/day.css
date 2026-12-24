@@ -884,6 +884,25 @@ h3 {
   }
 }
 
+/* On a phone the bottom bar would take a fifth of the screen, so it waits at the end of the page. */
+@media (max-width: 759px), (max-height: 480px) {
+  :root {
+    --rail: 0px;
+  }
+
+  #rail {
+    position: relative;
+    align-items: end;
+    padding-block: var(--space-4) calc(var(--space-4) + env(safe-area-inset-bottom, 0px));
+  }
+
+  /* Down here the list is about the whole page, not about the part on screen. */
+  #rail li:not(.on) {
+    display: flex;
+    color: inherit;
+  }
+}
+
 /* Without the drawing there is nothing to leave room for. */
 html:not(.js) :is(main section, #contact, .panel + .panel) {
   min-block-size: 0;

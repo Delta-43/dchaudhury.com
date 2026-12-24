@@ -31,11 +31,12 @@ const large = maps.map((map) => mapUrl(picture, map, true));
     else while (innerWidth / cell > 640 || height / cell > 436) cell++;
     big = innerWidth / cell > 512 || height / cell > 348;
   } else if (!upright) {
-    // The bottom bar takes 48 pixels.
+    // The bottom bar takes 48 pixels, except on a phone.
+    const bar = innerHeight > 480 ? 48 : 0;
     const width = document.documentElement.clientWidth;
     fit: for (let dots = Math.ceil(2 * devicePixelRatio); ; dots++)
       for (big of [false, true])
-        if (((big ? 440 : 352) * dots) / devicePixelRatio >= height - 48 && ((big ? 656 : 525) * dots) / devicePixelRatio >= width - 620)
+        if (((big ? 440 : 352) * dots) / devicePixelRatio >= height - bar && ((big ? 656 : 525) * dots) / devicePixelRatio >= width - 620)
           break fit;
   }
   for (const href of big ? large : small) {
