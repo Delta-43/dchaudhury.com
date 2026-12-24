@@ -24,11 +24,21 @@ const large = maps.map((map) => mapUrl(picture, map, true));
   tallest.style.cssText = 'position:absolute;height:100lvh;visibility:hidden';
   const height = (upright ? tallest.offsetHeight : innerHeight) - 52;
   tallest.remove();
-  const whole = upright && !staged;
-  let cell = 2;
-  if (upright && innerWidth < 760) cell = Math.max(2, height / 428);
-  else while (innerWidth / cell > 640 || height / cell > 436) cell++;
-  for (const href of !whole && (innerWidth / cell > 512 || height / cell > 348) ? large : small) {
+  let big = false;
+  if (staged) {
+    let cell = 2;
+    if (upright && innerWidth < 760) cell = Math.max(2, height / 428);
+    else while (innerWidth / cell > 640 || height / cell > 436) cell++;
+    big = innerWidth / cell > 512 || height / cell > 348;
+  } else if (!upright) {
+    // The bottom bar takes 48 pixels.
+    const width = document.documentElement.clientWidth;
+    fit: for (let dots = Math.ceil(2 * devicePixelRatio); ; dots++)
+      for (big of [false, true])
+        if (((big ? 440 : 352) * dots) / devicePixelRatio >= height - 48 && ((big ? 656 : 525) * dots) / devicePixelRatio >= width - 620)
+          break fit;
+  }
+  for (const href of big ? large : small) {
     document.head.append(Object.assign(document.createElement('link'), { rel: 'preload', as: 'image', href }));
   }
 </script>

@@ -52,8 +52,7 @@ export async function play(make: (colour: () => PageColour, redraw: () => void) 
         act.measure(field.top, view);
         dirty = true;
       }
-      measuring = undefined;
-    })();
+    })().finally(() => (measuring = undefined)); // not inside: a pass without a change ends before the assignment
     return measuring;
   }
 

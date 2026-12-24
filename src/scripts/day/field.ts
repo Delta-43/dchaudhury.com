@@ -56,6 +56,15 @@ interface Painted {
   lifted: [k: number, colour: number][];
 }
 
+/** The scale of a drawing that stands beside the words. The head of `Preload.astro` has the same rule. */
+function beside(width: number, height: number) {
+  for (let dots = Math.ceil(2 * devicePixelRatio); ; dots++) {
+    const cell = dots / devicePixelRatio;
+    for (const large of [false, true])
+      if ((large ? 440 : 352) * cell >= height && (large ? 656 : 525) * cell >= width - 620) return { cell, large };
+  }
+}
+
 export class Field {
   /** Size of the canvas in cells, and of one cell in CSS pixels. */
   width = 0;
@@ -64,6 +73,8 @@ export class Field {
   narrow = false;
   /** Creatures and screenshots stand in this drawing, at places made for its own crop. */
   protected readonly staged: boolean = false;
+  /** Room for the words beside the canvas, in CSS pixels. */
+  left = 0;
   /** Height of the header above the canvas, in CSS pixels. */
   top = 0;
   clock = 3;
@@ -152,20 +163,27 @@ export class Field {
   }
 
   /** The drawing has to cover the page both ways. Cells grow until it does. */
-  /** `covered` is what the bottom bar hides on an upright screen. */
-  async resize(cssWidth: number, cssHeight: number, narrow: boolean, covered = 0) {
-    const whole = narrow && !this.staged;
+  /** `covered` is what the bottom bar hides. */
+  async resize(cssWidth: number, cssHeight: number, narrow: boolean, covered: number) {
     let cell = 2;
-    if (whole) {
-      // The small drawing, just tall enough for the screen: it shows the most of the picture's width.
+    let large = false;
+    let widest = Infinity;
+    if (!this.staged) {
       cssHeight -= covered;
-      cell = Math.max(2, cssHeight / 350);
-    } else if (narrow && cssWidth < 760) {
-      cell = Math.max(2, cssHeight / 428);
-    } else while (cssWidth / cell > 640 || cssHeight / cell > 436) cell++;
-    const w = Math.ceil(cssWidth / cell);
+      if (narrow) {
+        // The small drawing, just tall enough for the screen: it shows the most of the picture's width.
+        cell = Math.max(2, cssHeight / 350);
+      } else {
+        // Beside the words, at the first scale in whole pixels that fills the height. Nearly all of it shows.
+        ({ cell, large } = beside(cssWidth, cssHeight));
+        widest = large ? 656 : 525;
+      }
+    } else if (narrow && cssWidth < 760) cell = Math.max(2, cssHeight / 428);
+    else while (cssWidth / cell > 640 || cssHeight / cell > 436) cell++;
+    const w = Math.min(widest, Math.ceil(cssWidth / cell));
     const h = Math.ceil(cssHeight / cell);
-    const large = !whole && (w > 512 || h > 348);
+    if (this.staged) large = w > 512 || h > 348;
+    this.left = Math.max(0, cssWidth - w * cell);
     const count = 1 + Math.max(...this.picture.lights.map((l) => l.map ?? 0));
     const ready = await Promise.all(Array.from({ length: count }, (_, i) => this.read(mapUrl(this.name, i, large))));
     this.cell = cell;
@@ -183,7 +201,7 @@ export class Field {
     const { mapWidth: mw, mapHeight: mh, picture } = this;
     this.dx =
       w < mw * 0.8 ? clamp(Math.round(w / 2 - mw * picture.focus), w - mw, 0) : Math.round((w - mw) * (w < mw ? 0.9 : 0.5));
-    this.dy = Math.round((h - mh) * picture.keep);
+    this.dy = Math.round(Math.min(0, h - mh) * picture.keep);
   }
 
   protected allocate(w: number, h: number) {
@@ -417,7 +435,7 @@ export class Field {
     const fade = 20;
     const pad = 7;
     const l = -fade; // the words stand at the left edge, and nothing is left beside them
-    const r = panel.right / cell + pad;
+    const r = (panel.right - this.left) / cell + pad;
     let b = (panel.bottom - top) / cell + pad;
     let t = (panel.top - top) / cell - pad;
     // No crumbs left above it, or under it.
@@ -462,6 +480,7 @@ export class Field {
 
   protected flush() {
     const { canvas, cell, width, height } = this;
+    canvas.style.left = `${this.left}px`;
     canvas.style.width = `${width * cell}px`;
     canvas.style.height = `${height * cell}px`;
     this.context.putImageData(this.image, 0, 0);
