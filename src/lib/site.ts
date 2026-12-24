@@ -14,11 +14,13 @@ export const site = {
   },
 } as const;
 
-export const nav = [
-  { href: '/work', label: 'Work' },
-  { href: '/homelab', label: 'Homelab' },
-  { href: '/cv', label: 'CV' },
-  { href: '/research', label: 'Research' },
-  { href: '/teaching', label: 'Teaching and writing' },
-  { href: '/contact', label: 'Contact' },
+/** The pages after the first one, in reading order. Each one ends with a link to the next. */
+export const pages = [
+  { href: '/work', label: 'Work', about: 'My own projects' },
+  { href: '/hackathons', label: 'Hackathons', about: 'Five in 2026' },
+  { href: '/upcoming', label: 'Upcoming', about: "What I'm building now" },
+  { href: '/homelab', label: 'Homelab', about: 'Two servers, with live status' },
+  { href: '/research', label: 'Research', about: '3 papers and 5 years of research programming' },
+  { href: '/teaching', label: 'Teaching', about: 'Two workshops, students and interns' },
+  { href: '/cv', label: 'CV', about: 'Software, AI and data' },
 ] as const;

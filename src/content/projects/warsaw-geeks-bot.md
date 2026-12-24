@@ -1,6 +1,6 @@
 ---
 title: Warsaw Geeks meetup bot
-order: 7
+order: 11
 dates: Oct 2026
 event: Live on the Warsaw Geeks Discord server
 summary: A Discord bot that runs the meetups for Warsaw Geeks, the board-game community I have managed for over 4 years.

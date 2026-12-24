@@ -1,0 +1,57 @@
+---
+// Every page after the first: one drawing that changes its light, and one column of words.
+import Base from './Base.astro';
+import Bar from '../components/Bar.astro';
+import Contact from '../components/Contact.astro';
+import Preload from '../components/Preload.astro';
+import Rail from '../components/Rail.astro';
+import { pages } from '../lib/site';
+import { pictures, type Picture, type PictureName } from '../scripts/day/pictures';
+
+interface Props {
+  title: string;
+  description: string;
+  canonical?: string;
+  noindex?: boolean;
+  picture: PictureName;
+  /** What the drawing shows. A `caption` slot replaces it. */
+  caption?: string;
+  /** The last light comes in with the links at the end of the page. */
+  lastLight?: boolean;
+}
+
+const { title, description, canonical, noindex, picture, caption, lastLight = false } = Astro.props;
+const path = Astro.url.pathname.replace(/\.html$/, '');
+const here = pages.findIndex(({ href }) => path.startsWith(href));
+const next = pages[here + 1];
+const others = pages.filter((page, i) => i !== here && page !== next);
+const { lights }: Picture = pictures[picture];
+---
+
+<Base {title} {description} {canonical} {noindex} theme={lights[0]!.dark ? 'dark' : 'light'}>
+  <Preload slot="head" {picture} />
+  <canvas id="field" data-picture={picture} aria-hidden="true"></canvas>
+  <Bar />
+  <main id="main" class="page" tabindex="-1">
+    <slot />
+    <section class="end" data-light={lastLight ? '' : undefined}>
+      <div class="panel list">
+        <h2>{next ? <>Next: <a href={next.href}>{next.label}</a></> : <a href="/">Back to the first page</a>}</h2>
+        {next && <p class="lead">{next.about}</p>}
+        <nav aria-label="Other pages">
+          <ul class="index">
+            {others.map(({ href, label, about }) => <li><a href={href}>{label}</a><span>{about}</span></li>)}
+          </ul>
+        </nav>
+      </div>
+      <Contact />
+    </section>
+  </main>
+  <Rail label="Picture and page settings">
+    <p class="picture"><slot name="caption">{caption}</slot></p>
+  </Rail>
+</Base>
+
+<script>
+  import '../scripts/day/page';
+</script>

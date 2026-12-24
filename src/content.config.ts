@@ -14,6 +14,8 @@ const projects = defineCollection({
     order: z.number(),
     dates: z.string().optional(),
     event: z.string().optional(),
+    /** Which page lists it besides Work. */
+    kind: z.enum(['hackathon', 'upcoming']).optional(),
     summary: z.string(),
     role: z.string(),
     languages: z.array(z.string()).default([]),
@@ -57,7 +59,6 @@ const teaching = defineCollection({
   schema: z.object({
     title: z.string(),
     order: z.number(),
-    group: z.enum(['teaching', 'writing', 'certificates']),
     date: z.string().optional(),
     summary: z.string(),
     links: z.array(link).default([]),

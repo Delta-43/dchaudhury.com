@@ -1,0 +1,27 @@
+---
+// Fetches the drawing while the page is still being read, not after its script
+// has run. The script in the head picks the size as `Field.resize` does.
+import { mapUrl, paletteUrl, pictures, type Picture, type PictureName } from '../scripts/day/pictures';
+
+interface Props {
+  picture: PictureName;
+  /** More images that the first frame needs. */
+  also?: string[];
+}
+
+const { picture, also = [] } = Astro.props;
+const { lights }: Picture = pictures[picture];
+const maps = Array.from({ length: 1 + Math.max(...lights.map((light) => light.map ?? 0)) }, (_, i) => i);
+const small = maps.map((map) => mapUrl(picture, map, false));
+const large = maps.map((map) => mapUrl(picture, map, true));
+---
+
+{[paletteUrl(picture), ...also].map((href) => <link rel="preload" as="image" href={href} />)}
+<script is:inline define:vars={{ small, large }}>
+  const height = innerHeight - 52;
+  let cell = 2;
+  while (innerWidth / cell > 640 || height / cell > 436) cell++;
+  for (const href of innerWidth / cell > 512 || height / cell > 348 ? large : small) {
+    document.head.append(Object.assign(document.createElement('link'), { rel: 'preload', as: 'image', href }));
+  }
+</script>

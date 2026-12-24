@@ -1,79 +1,116 @@
 ---
-import Base from '../layouts/Base.astro';
+import Page from '../layouts/Page.astro';
 import catalogue from '../data/homelab.json';
+import specs from '../data/server-specs.json';
+import { project } from '../lib/projects';
+
+const { data } = project('homelab');
+const origin = { original: 'came with it', fitted: 'fitted by me' } as const;
 ---
 
-<Base
+<Page
   title="Homelab"
-  description="Live status of Debadeep Chaudhury's two servers and the services they run, updated every 10 minutes."
+  description="Live status of Debadeep Chaudhury's two servers and the services they run, updated every 10 minutes, with the hardware inside the home server."
+  picture="homelab"
+  caption="My home server, as a small city"
+  lastLight
 >
-  <div class="page-head wrap">
-    <h1>Homelab</h1>
-    <p class="lead">
-      My two servers and the services they run, updated every {catalogue.reportEveryMinutes} minutes. Names, addresses and
-      links stay private.
-    </p>
-  </div>
+  <section data-light>
+    <div class="panel">
+      <h1>Homelab</h1>
+      <p class="lead">
+        Two servers that run my tools, demos and automation. This page shows what is up right now.
+      </p>
+      <p class="num"><b data-running>{data.figure!.value}</b><span>{data.figure!.label}, on a server I rebuilt at home</span></p>
+      <ul class="index">
+        {catalogue.servers.map(({ id, name }) => <li><a href={`#${id}`}>{name}</a><span>Live status</span></li>)}
+        <li><a href="#how">How this page works</a><span>Signed reports</span></li>
+        <li><a href="#hardware">What's inside</a><span>Hardware</span></li>
+      </ul>
+    </div>
+  </section>
 
-  <div class="wrap" data-homelab data-stale-after={catalogue.staleAfterMinutes}>
+  <div data-homelab data-stale-after={catalogue.staleAfterMinutes}>
     {
       catalogue.servers.map((server) => (
-        <section class="section server" aria-labelledby={`server-${server.id}`} data-server={server.id}>
-          <div class="server-head">
-            <h2 id={`server-${server.id}`}>{server.name}</h2>
-            <p class="muted">{server.description}</p>
+        <section class="item" id={server.id}>
+          <div class="panel server" data-server={server.id}>
+            <div class="title">
+              <h2>{server.name}</h2>
+              <p class="cap">{server.description}</p>
+            </div>
             <p class="state" data-server-state>
-              <span class="marker" aria-hidden="true" />
+              <i class="marker" aria-hidden="true" />
               <span data-server-text>Checking…</span>
             </p>
-          </div>
-          <div class="server-body">
-            <figure class="containers" data-containers>
-              <div class="voxels" aria-hidden="true" data-voxels />
-              <figcaption class="label muted" data-containers-text>
+            <figure data-containers>
+              <div class="squares" aria-hidden="true" data-voxels />
+              <figcaption class="cap" data-containers-text>
                 Checking containers
               </figcaption>
             </figure>
-            {server.services.length > 0 ? (
-              <ul class="services">
-                {server.services.map((service) => (
-                  <li data-service={service.id}>
-                    <span class="marker" aria-hidden="true" />
-                    <span>{service.label}</span>
-                    <span class="label muted" data-service-state>
-                      Checking
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <p class="muted">No services listed yet.</p>
-            )}
+            <ul class="services">
+              {server.services.map((service) => (
+                <li data-service={service.id}>
+                  <i class="marker" aria-hidden="true" />
+                  <span>{service.label}</span>
+                  <span class="cap" data-service-state>
+                    Checking
+                  </span>
+                </li>
+              ))}
+            </ul>
+            <noscript>
+              <p class="cap">The live status needs JavaScript. The list shows what the server runs.</p>
+            </noscript>
           </div>
         </section>
       ))
     }
-
-    <noscript>
-      <p class="muted">The live status needs JavaScript. The list above shows what each server runs.</p>
-    </noscript>
-
-    <section class="section" aria-labelledby="how">
-      <h2 id="how">How this works</h2>
-      <div class="prose">
-        <p>
-          Every {catalogue.reportEveryMinutes} minutes, a small script on each server reads which Docker containers are
-          running. It reduces that to the services listed on this page, signs the summary with the server's own key, and
-          sends it here. The page shows the latest summary.
-        </p>
-        <p>
-          Container names, addresses and links never leave the servers. A server that hasn't reported for{' '}
-          {catalogue.staleAfterMinutes} minutes shows as not reporting.
-        </p>
-      </div>
-    </section>
   </div>
-</Base>
+
+  <section class="item" id="how" data-light>
+    <div class="panel">
+      <h2>How this page works</h2>
+      <ol class="steps">
+        <li>
+          Every {catalogue.reportEveryMinutes} minutes, a small script on each server reads which Docker containers are
+          running.
+        </li>
+        <li>It keeps only the services listed here, and signs that summary with the server's own key.</li>
+        <li>A Cloudflare Worker checks the signature and keeps the latest summary.</li>
+        <li>A server that is silent for {catalogue.staleAfterMinutes} minutes shows as not reporting.</li>
+      </ol>
+      <p>Container names and addresses never leave the servers.</p>
+      <dl>
+        <div><dt>Runs on</dt><dd>{data.stack.join(', ')}</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="item" id="hardware">
+    <div class="panel">
+      <div class="title">
+        <h2>What's inside</h2>
+        <p class="cap">The home server, checked {specs.checked}</p>
+      </div>
+      <p class="lead">
+        It started as a prebuilt {specs.build} that I found abandoned. Of the parts below, only the motherboard came with it.
+      </p>
+      <ul class="parts">
+        {
+          specs.sections.map(({ title, name, note, origin: from }) => (
+            <li>
+              <h3>{name}</h3>
+              <p class="cap">{title}, {origin[from as keyof typeof origin]}</p>
+              <p>{note}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+</Page>
 
 <script>
   type ServerStatus = {
@@ -99,7 +136,7 @@ import catalogue from '../data/homelab.json';
     if (element instanceof HTMLElement) element.dataset.state = state;
   }
 
-  // One voxel per running container. The first fill fades the voxels in one
+  // One square per running container. The first fill fades the squares in one
   // after another; later refreshes only add or remove the difference, still.
   function setVoxels(row: HTMLElement, count: number) {
     const first = !row.dataset.filled;
@@ -133,13 +170,17 @@ import catalogue from '../data/homelab.json';
       if (text) text.textContent = `Online · updated ${ago(server.reportedAt)}`;
     }
 
+    // The number at the top of the page is the last one checked by hand, until the home server reports.
+    const figure = document.querySelector('[data-running]');
+    if (figure && server.id === 'home' && fresh && server.running) figure.textContent = String(server.running);
+
     const voxels = section.querySelector<HTMLElement>('[data-voxels]');
     const containersText = section.querySelector('[data-containers-text]');
     if (voxels && containersText) {
       const count = fresh && server.running !== null ? server.running : 0;
       setVoxels(voxels, count);
       containersText.textContent =
-        count > 0 ? `${count} containers running, one voxel each` : 'No container count';
+        count > 0 ? `${count} containers running, one square each` : 'No container count';
     }
 
     for (const item of section.querySelectorAll<HTMLElement>('[data-service]')) {
@@ -187,42 +228,23 @@ import catalogue from '../data/homelab.json';
 </script>
 
 <style>
-  .server-head {
-    display: grid;
-    gap: var(--space-2);
-    align-content: start;
-  }
-
-  .server-head h2 {
-    font-size: var(--text-xl);
-    line-height: var(--text-xl-line);
-    letter-spacing: var(--text-xl-tracking);
-  }
-
-  [data-server-text],
-  [data-containers-text],
-  [data-service-state] {
+  .server [data-server-text],
+  .server [data-containers-text],
+  .server [data-service-state] {
     font-variant-numeric: tabular-nums;
   }
 
   .state {
     display: flex;
     align-items: center;
-    gap: var(--space-2);
-    margin-block-start: var(--space-2);
+    gap: 10px;
   }
 
-  .server-body {
-    display: grid;
-    gap: var(--space-5);
-  }
-
-  /* A status marker is a single voxel: lime for running, red for down,
-     grey for unknown. The words next to it carry the same information. */
+  /* Lime for running, red for down, grey for unknown. The words say the same. */
   .marker {
     flex: none;
-    inline-size: var(--voxel);
-    block-size: var(--voxel);
+    inline-size: 9px;
+    block-size: 9px;
     background: var(--color-voxel-empty);
   }
 
@@ -234,64 +256,50 @@ import catalogue from '../data/homelab.json';
     background: var(--color-voxel-4);
   }
 
-  .containers {
+  figure {
     display: grid;
-    gap: var(--space-2);
+    gap: 10px;
   }
 
-  .voxels {
+  .squares {
     display: flex;
     flex-wrap: wrap;
-    gap: 1px;
-    min-block-size: var(--voxel);
+    gap: 3px;
+    min-block-size: 15px;
   }
 
-  @media (prefers-reduced-motion: no-preference) {
-    .voxels :global(i.enter) {
-      animation: voxel-in 200ms var(--ease-out) backwards;
-      animation-delay: calc(var(--i) * 30ms);
-    }
-  }
-
-  @keyframes voxel-in {
-    from {
-      opacity: 0;
-    }
-  }
-
-  /* Navy and blue only: red and lime mean down and running on this page. */
-  .voxels :global(i) {
-    inline-size: var(--voxel);
-    block-size: var(--voxel);
-    background: var(--color-voxel-2);
-  }
-
-  .voxels :global(i:nth-child(odd)) {
-    background: var(--color-voxel-1);
+  .squares :global(i) {
+    inline-size: 15px;
+    block-size: 15px;
+    background: var(--color-text);
   }
 
   .services {
-    list-style: none;
-    padding: 0;
     display: grid;
+    padding: 0;
+    list-style: none;
   }
 
   .services li {
     display: grid;
-    grid-template-columns: var(--voxel) 1fr auto;
+    grid-template-columns: 9px 1fr auto;
     align-items: center;
-    gap: var(--space-3);
-    padding-block: var(--space-2);
-    border-block-end: 1px solid var(--color-border);
+    gap: 12px;
+    padding-block: 6px;
+    border-block-start: 1px solid var(--color-border);
+    font-size: var(--text-detail);
   }
 
-  .services li:last-child {
-    border-block-end: 0;
+  @media (prefers-reduced-motion: no-preference) {
+    .squares :global(i.enter) {
+      animation: square-in 200ms var(--ease-out) backwards;
+      animation-delay: calc(var(--i) * 25ms);
+    }
   }
 
-  .prose {
-    display: grid;
-    gap: var(--space-4);
-    max-inline-size: var(--measure);
+  @keyframes square-in {
+    from {
+      opacity: 0;
+    }
   }
 </style>

@@ -20,7 +20,9 @@
         { "id": "tools", "label": "PDF and bookmark tools" },
         { "id": "playdate", "label": "Playdate build environment" },
         { "id": "code-editor", "label": "Browser code editor" },
-        { "id": "e-reader", "label": "E-reader companion" }
+        { "id": "e-reader", "label": "E-reader companion" },
+        { "id": "local-ai", "label": "Local AI models and tools" },
+        { "id": "web-reader", "label": "Web page reader for agents" }
       ]
     },
     {
@@ -33,7 +35,6 @@
         { "id": "azor", "label": "MTG Azor rules agent" },
         { "id": "azor-discord", "label": "MTG Azor Discord bot" },
         { "id": "meetup-bot", "label": "Warsaw Geeks meetup bot" },
-        { "id": "agents", "label": "AI agent memory and search" },
         { "id": "monitoring", "label": "Monitoring" }
       ]
     }

@@ -1,0 +1,140 @@
+---
+// One screenshot on the home page. It waits behind the wall until its cue.
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  src: ImageMetadata;
+  alt: string;
+  caption: string;
+  /** Width over height of the frame. */
+  ratio: number;
+  /** Cells kept free on the left for the objects that stand in front. */
+  lead?: number;
+  /** The same on the right. */
+  tail?: number;
+  /** For a wide screenshot: pan across it while the page scrolls. */
+  pan?: boolean;
+  /** A second, smaller screenshot that comes up over the end of a wide one. */
+  inset?: { src: ImageMetadata; alt: string };
+}
+
+const { src, alt, caption, ratio, lead = 0, tail = 0, pan = false, inset } = Astro.props;
+const wide = pan ? (src.width / src.height).toFixed(4) : undefined;
+---
+
+<figure class:list={['demo', { pan }]} data-ratio={ratio} data-lead={lead} data-tail={tail} data-wide={wide} style={`--ratio:${ratio}`}>
+  <div class="shot">
+    <Image
+      class:list={{ wide: pan }}
+      src={src}
+      alt={alt}
+      widths={pan ? [1400, src.width] : [720, 1100, src.width].filter((w, i, a) => w <= src.width && a.indexOf(w) === i)}
+      sizes={pan ? '(max-width: 759px) 200vw, 1700px' : '(max-width: 1020px) 94vw, 940px'}
+      quality={85}
+      loading="eager"
+      fetchpriority="low"
+    />
+    {
+      inset && (
+        <Image
+          class="inset"
+          src={inset.src}
+          alt={inset.alt}
+          widths={[420, 840]}
+          sizes="(max-width: 759px) 45vw, 400px"
+          quality={85}
+          loading="eager"
+          fetchpriority="low"
+        />
+      )
+    }
+  </div>
+  <figcaption>{caption}</figcaption>
+</figure>
+
+<style is:global>
+  .demo {
+    max-inline-size: 940px;
+    margin-block: var(--space-5);
+    background: var(--color-bg);
+  }
+
+  .demo .shot {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: var(--ratio);
+    min-block-size: 0;
+  }
+
+  .demo .shot::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    box-shadow: inset 0 0 0 1px var(--edge);
+  }
+
+  .demo img {
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+    object-position: top;
+  }
+
+  .demo figcaption {
+    overflow: hidden;
+    padding-inline: 2px;
+    font-size: var(--text-sm);
+    line-height: 38px;
+    text-align: end;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .js .demo {
+    position: fixed;
+    z-index: 0;
+    margin: 0;
+    overflow: hidden;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .js .demo.on {
+    opacity: 1;
+  }
+
+  .pan .shot {
+    background: #171717; /* the workflow's own background, so the picture has no edge */
+  }
+
+  .demo .inset {
+    position: absolute;
+    inset-block-end: 6%;
+    inset-inline-start: 3%;
+    inline-size: auto;
+    block-size: 47%;
+    border: 3px solid var(--color-bg);
+  }
+
+  .js:not(.still) .pan .wide {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    inline-size: auto;
+    max-inline-size: none;
+  }
+
+  /* Standing still, the whole workflow is on top and the inset below it. */
+  .still .pan .wide,
+  html:not(.js) .pan .wide {
+    object-fit: contain;
+    object-position: top;
+  }
+
+  .still .inset,
+  html:not(.js) .inset {
+    block-size: 46%;
+    inset-block-end: 3%;
+  }
+</style>

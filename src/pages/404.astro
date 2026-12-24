@@ -1,11 +1,13 @@
 ---
-import Base from '../layouts/Base.astro';
+import Page from '../layouts/Page.astro';
 ---
 
-<Base title="Page not found" description="This page doesn't exist on dchaudhury.com." noindex>
-  <div class="page-head wrap">
-    <p class="label muted">404</p>
-    <h1>Page not found</h1>
-    <p class="lead">The link may be old or mistyped. <a href="/">Go to the home page</a>.</p>
-  </div>
-</Base>
+<Page title="Page not found" description="This page doesn't exist on dchaudhury.com." picture="lost" caption="Fog on the river" noindex>
+  <section data-light>
+    <div class="panel">
+      <h1>Nothing here</h1>
+      <p class="lead">The link may be old or mistyped. The lantern is on, and the way back is short.</p>
+      <p class="go"><a class="btn" href="/">Go to the first page</a></p>
+    </div>
+  </section>
+</Page>

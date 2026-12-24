@@ -1,0 +1,51 @@
+---
+// One project: what it does, what I did, one number, and where to see it.
+import { render, type CollectionEntry } from 'astro:content';
+
+interface Props {
+  entry: CollectionEntry<'projects'>;
+  /** A second part of the same project. */
+  also?: CollectionEntry<'projects'>;
+  /** The light of the picture changes when this one comes in. */
+  light?: boolean;
+}
+
+const { entry, also, light = false } = Astro.props;
+const parts = await Promise.all(
+  [entry, also].filter((part) => part !== undefined).map(async (part) => ({ ...part, ...(await render(part)) })),
+);
+const demo = (href: string) =>
+  href.includes('apps.repebble.com') ? 'Get the watch app' : href.includes('delta43.net') ? 'Open it' : 'Try the demo';
+---
+
+<section class="item" id={entry.id} data-light={light ? '' : undefined}>
+  <article class="panel">
+    {
+      parts.map(({ id, data, Content }, part) => {
+        const Title = part ? 'h3' : 'h2';
+        return (
+          <>
+            <div class="title">
+              <Title>{data.title}</Title>
+              {data.event && <p class="cap">{data.event}</p>}
+            </div>
+            <p class="lead">{data.summary}</p>
+            <p>{data.role}</p>
+            {data.figure && <p class="num"><b>{data.figure.value}</b><span>{data.figure.label}</span></p>}
+            <div class="notes" data-of={id}><Content /></div>
+            <dl>
+              <div><dt>Built with</dt><dd>{[...data.languages, ...data.stack].join(', ')}</dd></div>
+              {data.dates && <div><dt>When</dt><dd>{data.dates}</dd></div>}
+            </dl>
+            {(data.demo || data.code) && (
+              <div class="go">
+                {data.demo && <p><a href={data.demo.href}>{demo(data.demo.href)}</a><small>{data.demo.note}</small></p>}
+                {data.code && <p><a href={data.code.href}>View the code</a><small>{data.code.note}</small></p>}
+              </div>
+            )}
+          </>
+        );
+      })
+    }
+  </article>
+</section>
