@@ -1,0 +1,20 @@
+---
+// How to reach me. Every page ends with it.
+import Email from './Email.astro';
+import { site } from '../lib/site';
+---
+
+<div class="panel" id="contact">
+  <h2>Get in touch</h2>
+  <p class="lead"><Email /></p>
+  <p>Discord: {site.discord}</p>
+  <p class="go">
+    <a href={site.profiles.github}>GitHub</a>
+    <a href={site.profiles.linkedin}>LinkedIn</a>
+    <a href={site.profiles.orcid}>ORCID</a>
+    <a href="/cv">CV</a>
+  </p>
+  <p class="cap">
+    <slot />© {new Date().getFullYear()} {site.name} · {site.location} · <a href={site.repo}>Source code</a>
+  </p>
+</div>

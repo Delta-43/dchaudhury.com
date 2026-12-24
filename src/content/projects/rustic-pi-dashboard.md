@@ -1,6 +1,6 @@
 ---
 title: rustic-pi dashboard
-order: 9
+order: 13
 dates: Oct 2026
 summary: A touch dashboard on a Raspberry Pi that watches my 2 main servers and other devices, and controls my smart-home devices.
 role: I built it alone. It works today, on my own servers and devices.

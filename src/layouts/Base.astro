@@ -2,8 +2,7 @@
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import '../styles/global.css';
-import SiteHeader from '../components/SiteHeader.astro';
-import SiteFooter from '../components/SiteFooter.astro';
+import '../styles/day.css';
 import { site } from '../lib/site';
 
 interface Props {
@@ -11,11 +10,12 @@ interface Props {
   description: string;
   canonical?: string;
   jsonLd?: Record<string, unknown>;
-  footerContact?: boolean;
   noindex?: boolean;
+  /** Black or white paper under the first light of the picture. */
+  theme?: 'light' | 'dark';
 }
 
-const { title, description, canonical, jsonLd, footerContact = true, noindex = false } = Astro.props;
+const { title, description, canonical, jsonLd, noindex = false, theme = 'light' } = Astro.props;
 const fullTitle = title ? `${title} · ${site.name}` : site.name;
 const path = Astro.url.pathname
   .replace(/\.html$/, '')
@@ -29,10 +29,21 @@ const ogImage = new URL(`/og.png?v=${ogVersion}`, site.url).href;
 ---
 
 <!doctype html>
-<html lang="en-GB">
+<html lang="en-GB" data-theme={theme}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {/* Page changes cross-fade briefly. Inline, because a browser can ask before the stylesheet is in. */}
+    <style is:inline>
+      @view-transition {
+        navigation: auto;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        @view-transition {
+          navigation: none;
+        }
+      }
+    </style>
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <meta name="author" content={site.name} />
@@ -57,24 +68,22 @@ const ogImage = new URL(`/og.png?v=${ogVersion}`, site.url).href;
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content={`${site.name}: software, data, bioinformatics, teaching and writing`} />
+    <meta property="og:image:alt" content={`${site.name}, beside a pixel drawing of Warsaw at dawn`} />
     <meta property="og:locale" content="en_GB" />
     <meta name="twitter:card" content="summary_large_image" />
     <script is:inline>
+      document.documentElement.classList.add('js');
       try {
         const theme = localStorage.getItem('theme');
         if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
       } catch {}
     </script>
+    <slot name="head" />
     {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
-    <SiteHeader />
-    <main id="main" tabindex="-1">
-      <slot />
-    </main>
-    <SiteFooter showContact={footerContact} />
+    <slot />
   </body>
 </html>
 
@@ -91,9 +100,5 @@ const ogImage = new URL(`/og.png?v=${ogVersion}`, site.url).href;
 
   .skip:focus {
     inset-block-start: var(--space-3);
-  }
-
-  main:focus {
-    outline: none;
   }
 </style>

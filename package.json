@@ -13,9 +13,9 @@
     "preview": "astro preview",
     "check": "astro check && tsc -p worker",
     "astro": "astro",
-    "contributions": "node scripts/fetch-contributions.mjs",
     "check:pages": "node scripts/check-pages.mjs",
     "check:lighthouse": "lhci autorun",
+    "contributions": "node scripts/fetch-contributions.mjs",
     "og": "node scripts/og-image.mjs"
   },
   "dependencies": {

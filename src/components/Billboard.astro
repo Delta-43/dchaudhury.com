@@ -1,0 +1,25 @@
+---
+// A billboard on the river bank: the number of GitHub contributions in the week
+// that the windows of the skyline show. It stands there until the page scrolls.
+import data from '../data/contributions.json';
+
+const weeks = data.weeks as [start: string, count: number][];
+const busiest = Math.max(...weeks.map(([, count]) => count));
+const day = (date: Date, options: Intl.DateTimeFormatOptions) =>
+  date.toLocaleDateString('en-GB', { timeZone: 'UTC', day: 'numeric', month: 'short', ...options });
+const bars = weeks.map(([start, count]) => {
+  const from = new Date(`${start}T00:00:00Z`);
+  const to = new Date(from.getTime() + 6 * 864e5);
+  return { count, dates: `${day(from, {})} – ${day(to, { year: 'numeric' })}`, steps: count ? Math.max(1, Math.round((count / busiest) * 12)) : 0 };
+});
+---
+
+<div id="board" aria-hidden="true">
+  <div class="face">
+    <p class="sum"><b>0</b><span class="unit">GitHub contributions</span></p>
+    <ol>
+      {bars.map(({ count, dates, steps }) => <li data-count={count} data-dates={dates} style={`--steps:${steps}`} />)}
+    </ol>
+    <p class="dates"></p>
+  </div>
+</div>

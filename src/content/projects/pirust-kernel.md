@@ -1,8 +1,9 @@
 ---
 title: pirust-kernel
-order: 16
+order: 18
 dates: Oct 2026
-event: Learning project
+event: Learning project, in progress
+kind: upcoming
 summary: A lesson plan and guide for learning to build my own operating system for the Raspberry Pi, in Rust.
 role: I wrote it alone, for my own learning.
 languages: [Rust]

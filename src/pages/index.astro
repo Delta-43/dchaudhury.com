@@ -1,42 +1,25 @@
 ---
 import Base from '../layouts/Base.astro';
-import VoxelField from '../components/VoxelField.astro';
-import VoxelPortrait from '../components/VoxelPortrait.astro';
-import Icon from '../components/Icon.astro';
+import Bar from '../components/Bar.astro';
+import Billboard from '../components/Billboard.astro';
+import Contact from '../components/Contact.astro';
+import Demo from '../components/Demo.astro';
+import Rail from '../components/Rail.astro';
+import Preload from '../components/Preload.astro';
+import { project } from '../lib/projects';
 import { site } from '../lib/site';
-import portrait from '../data/voxel-portrait.json';
+import objectsUrl from '../assets/day/objects.png?url';
+import azorHome from '../assets/day/azor-home.webp';
+import azor from '../assets/day/azor.webp';
+import desk from '../assets/day/item-desk.png';
+import workflow from '../assets/day/n8n.webp';
+import store from '../assets/day/store.webp';
+import weather from '../assets/day/weather.png';
+import quiz from '../assets/day/quiz.png';
 
-const proof = [
-  {
-    value: '4',
-    text: 'hackathons in 2026, as team manager in all four: 3rd place, 1st in track, and top 10 in track twice.',
-    href: '/work',
-    link: 'See the work',
-  },
-  {
-    value: '5',
-    text: 'years of research programming: pipelines and databases for multi-terabyte sequencing data.',
-    href: '/research',
-    link: 'See the research',
-  },
-  {
-    value: '29',
-    text: 'Docker containers in 19 Docker Compose stacks, on the Ubuntu server I run at home.',
-    href: '/homelab',
-    link: 'See the homelab live',
-  },
-];
-
-const languages = ['Python', 'TypeScript', 'JavaScript', 'SQL', 'C', 'Rust', 'R', 'Bash'];
-
-const tools = [
-  { label: 'Backend', items: ['FastAPI', 'Pydantic', 'REST', 'OpenAPI', 'Next.js', 'JWT and JWKS', 'SQLite'] },
-  { label: 'Frontend', items: ['React 19', 'Vite', 'Recharts', 'HTML', 'CSS'] },
-  { label: 'Data', items: ['PostgreSQL', 'PostGIS', 'Supabase', 'ETL pipelines', 'pandas', 'Snakemake'] },
-  { label: 'Geo and open data', items: ['OpenStreetMap', 'OSRM', 'GeoJSON', 'GTFS', 'MapLibre GL JS'] },
-  { label: 'AI', items: ['Tool-calling agents', 'Retrieval-augmented generation', 'MCP servers', 'Ollama', 'n8n'] },
-  { label: 'Infrastructure', items: ['Docker', 'Linux', 'Caddy', 'Cloudflare Tunnel', 'Tailscale', 'GitHub Actions'] },
-];
+const languages = ['Python', 'TypeScript', 'JavaScript', 'SQL', 'Go', 'C', 'Rust', 'R', 'Bash'];
+const everything = languages.join(' ');
+const homelab = project('homelab').data.figure!;
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -45,316 +28,215 @@ const jsonLd = {
   alternateName: site.handle,
   url: site.url,
   jobTitle: 'Independent Software Developer',
-  knowsAbout: [...languages, 'Data engineering', 'Web development'],
   address: { '@type': 'PostalAddress', addressLocality: 'Warsaw', addressCountry: 'PL' },
-  sameAs: [site.profiles.linkedin, site.profiles.github, site.profiles.orcid],
+  sameAs: Object.values(site.profiles),
 };
 ---
 
 <Base
-  description="Debadeep Chaudhury builds web apps and data pipelines in Warsaw, in Python, TypeScript, SQL and more. Software development and data engineering."
+  description="Debadeep Chaudhury builds web apps, data pipelines and AI agents in Warsaw: MTG Azor, Item Tracker, a Pebble research agent and watch app, and coding workshops."
   jsonLd={jsonLd}
 >
-  <div class="stage">
-    <canvas class="voxel-sky" aria-hidden="true"></canvas>
-    <section class="hero wrap" aria-labelledby="name">
-      <div class="hero-text" data-voxel-keepout>
-        <h1 id="name">Debadeep<br />Chaudhury</h1>
-        <p class="tagline">Software and data engineering<br />Web apps for real-world data</p>
-        <p class="lead">I build web apps and data pipelines that answer real questions with real data.</p>
-        <ul class="proof">
-          {
-            proof.map((item) => (
-              <li>
-                <span class="value">{item.value}</span>
-                <div>
-                  <p>{item.text}</p>{' '}
-                  <a href={item.href}>
-                    {item.link}
-                    <Icon name="arrow-right" />
-                  </a>
-                </div>
-              </li>
-            ))
-          }
-        </ul>
-        <div class="actions">
-          <a class="button primary" href="/cv">Read my CV</a>
-          <a class="button" href="/contact">Get in touch</a>
-        </div>
-      </div>
-      <VoxelPortrait class="portrait" />
-    </section>
-  </div>
+  <Preload slot="head" picture="warsaw" also={[objectsUrl]} />
+  <canvas id="field" aria-hidden="true"></canvas>
 
-  <VoxelField rows={8} />
+  <Billboard />
 
-  <div class="wrap skills">
-    <section class="section" aria-labelledby="skills">
-      <h2 id="skills">Programming languages and tools</h2>
-      <div class="skills-body">
-        <ul class="languages" aria-label="Programming languages">
-          {languages.map((language) => <li>{language}</li>)}
-        </ul>
-        <p class="muted">Also C++ and Java, from training.</p>
-        <dl class="tools">
-          {
-            tools.map((group) => (
-              <div>
-                <dt class="label muted">{group.label}</dt>
-                <dd>{group.items.join(', ')}</dd>
-              </div>
-            ))
-          }
+  <Bar home="#top" />
+
+  <main id="main" tabindex="-1">
+    <section id="top" data-light="0" data-langs={everything}>
+      <div class="panel">
+        <h1><span>Debadeep</span> <span>Chaudhury</span></h1>
+        <p class="lead">I build web apps, data pipelines and AI agents that answer real questions with real data.</p>
+        <dl>
+          <div><dt>Backend</dt><dd>FastAPI, REST, PostgreSQL, SQLite</dd></div>
+          <div><dt>Frontend</dt><dd>React, Vite, HTML, CSS</dd></div>
+          <div><dt>AI</dt><dd>Tool-calling agents, retrieval, MCP servers</dd></div>
+          <div><dt>Servers</dt><dd>Docker, Linux, Caddy, GitHub Actions</dd></div>
         </dl>
+        <p class="num">
+          <b>5</b>
+          <span>hackathons in 2026, as team manager in all five. 1st in track and 2nd overall at Codaro.</span>
+        </p>
+        <p class="go"><a class="btn" href="/cv">Read my CV</a><a href="#contact">Get in touch</a></p>
+        <p class="cap">
+          Warsaw from the Praga bank. Scroll, and a day goes by. The busier my week on GitHub, the more windows are lit.
+        </p>
       </div>
     </section>
-  </div>
+
+    <section id="azor" data-light="1" data-langs="Python TypeScript">
+      <div class="panel">
+        <h2>MTG Azor</h2>
+        <p class="lead">A rules judge for Magic: The Gathering that shows its sources.</p>
+        <p>
+          The agent chooses between the Comprehensive Rules, live card data, official rulings and web search. Then it
+          checks every citation against what it found.
+        </p>
+        <p class="num"><b>98/98</b><span>answer checks passed on the test server, 8 November 2026</span></p>
+        <dl>
+          <div><dt>Built with</dt><dd>Python, TypeScript, Docker, ChromaDB, Prometheus</dd></div>
+          <div><dt>Runs as</dt><dd>A web app and a Discord bot on one API</dd></div>
+        </dl>
+        <p class="go">
+          <a href="https://azor.delta43.net">Open Azor</a>
+          <a href="https://github.com/Delta-43/mtg-rules-agent">Reply server code</a>
+        </p>
+      </div>
+      <Demo
+        src={azorHome}
+        ratio={1.385}
+        lead={44}
+        tail={18}
+        alt="The home screen of Azor: “Every answer comes with the rules behind it”, three questions to start with, and a box to type your own."
+        caption="MTG Azor: ask a rules question"
+      />
+      <div class="cue first" aria-hidden="true"></div>
+      <Demo
+        src={azor}
+        ratio={1.385}
+        lead={44}
+        tail={18}
+        alt="Azor answers a question about the card Breena, the Demagogue. The answer cites rules 508.3e and 603.2c and one official ruling."
+        caption="MTG Azor: a real answer, with its sources"
+      />
+      <div class="cue last" aria-hidden="true"></div>
+    </section>
+
+    <section id="items" data-light="2" data-langs="Go TypeScript SQL">
+      <div class="panel">
+        <h2>Item Tracker</h2>
+        <p class="lead">A lending desk that always knows who has card 7, and since when.</p>
+        <p>
+          I built it for the access card desk at 42 Warsaw. The laptop's webcam reads a QR sticker, and one scan lends
+          the card or takes it back. It works without the internet.
+        </p>
+        <p class="num"><b>26 MB</b><span>for the whole desk, as one Docker image</span></p>
+        <dl>
+          <div><dt>Built with</dt><dd>Go, React 19, TypeScript, SQLite, Docker</dd></div>
+        </dl>
+        <p class="go">
+          <a href="https://delta-43.github.io/Item_Tracker/">Try the demo</a>
+          <a href="https://github.com/Delta-43/Item_Tracker">View the code</a>
+        </p>
+      </div>
+      <Demo
+        src={desk}
+        ratio={1.6}
+        tail={18}
+        alt="The access card desk: ten cards, some free, some lent, one overdue and one out of service, beside the webcam scanner."
+        caption="Item Tracker: the desk, with invented names"
+      />
+      <div class="cue first last" aria-hidden="true"></div>
+    </section>
+
+    <section id="pebble" data-light="3" data-langs="C JavaScript">
+      <div class="panel">
+        <h2>Pebble research agent and watch app</h2>
+        <p class="lead">Speak to a ring or a watch. Find the note in Obsidian.</p>
+        <ol class="steps">
+          <li>Say it to a Pebble Index 01 ring, or dictate it to the watch.</li>
+          <li>On my home server, an n8n workflow picks up the next note.</li>
+          <li>An AI agent researches it through MCP servers.</li>
+          <li>The result is checked, then saved to my Obsidian vault.</li>
+        </ol>
+        <dl>
+          <div><dt>Built with</dt><dd>C, PebbleKit JS, n8n, MCP, MinIO, Docker</dd></div>
+          <div><dt>Status</dt><dd>Delta Notes, the watch app, is on the Pebble Appstore</dd></div>
+        </dl>
+        <p class="go">
+          <a href="https://apps.repebble.com/c2c541a7bc004712894f8d46">Get the watch app</a>
+          <a href="https://github.com/Delta-43/pebble-watch-obsidian-notes">Watch app code</a>
+          <a href="https://github.com/Delta-43/pebble-index-research-agent">Research agent code</a>
+        </p>
+      </div>
+      <Demo
+        src={workflow}
+        ratio={1.72}
+        lead={44}
+        pan
+        alt="The n8n workflow of the research agent, from the note that comes in on the left to the saved result on the right."
+        inset={{ src: store, alt: 'The Delta Notes page on the Pebble Appstore.' }}
+        caption="Pebble: the n8n workflow, and the watch app"
+      />
+      <div class="cue first last pass" aria-hidden="true"></div>
+    </section>
+
+    <section id="workshops" data-light="4" data-langs="Python TypeScript">
+      <div class="panel">
+        <h2>Workshops at 42 Warsaw</h2>
+        <p class="lead">I teach people to build software with AI.</p>
+        <div>
+          <h3>Guided Coding</h3>
+          <p>
+            29 September 2026, 12 participants. We built one weather dashboard three times: in a web chat, in an
+            editor, then with a command-line agent.
+          </p>
+        </div>
+        <div>
+          <h3>Co-operative Coding</h3>
+          <p>
+            18 November 2026, 15+ attendees. A volunteer and I built a live quiz on stage, each with our own AI agent.
+            The room played it on their phones.
+          </p>
+        </div>
+        <p class="go">
+          <a href="https://delta-43.github.io/guided-coding-workshop/">Weather dashboard</a>
+          <a href="https://delta-43.github.io/cooperative-coding-workshop/">Quiz demo</a>
+          <a href="https://github.com/Delta-43/workshops">All materials</a>
+        </p>
+      </div>
+      <Demo
+        src={weather}
+        ratio={1.6}
+        alt="The weather dashboard built in the Guided Coding workshop."
+        caption="Workshops: the weather dashboard"
+      />
+      <div class="cue first" aria-hidden="true"></div>
+      <Demo
+        src={quiz}
+        ratio={1.6}
+        alt="Guess Closer!: the answer is 775 rooms, with three players ranked by how close they came."
+        caption="Workshops: the quiz, with sample players"
+      />
+      <div class="cue last" aria-hidden="true"></div>
+    </section>
+
+    <section id="more" data-light="5" data-langs={everything}>
+      <div class="panel list">
+        <h2>More work</h2>
+        <div>
+          <h3><a href="/hackathons">Hackathons</a></h3>
+          <p>
+            Five in 2026. 1st in track and 2nd overall at Codaro, 3rd at 42 Warsaw Hacks, semifinalist at HackNation,
+            and top 10 in track twice.
+          </p>
+        </div>
+        <div>
+          <h3><a href="/upcoming">Upcoming</a></h3>
+          <p>What I'm building now, starting with Warsaw in Numbers.</p>
+        </div>
+        <div>
+          <h3><a href="/homelab">Homelab</a></h3>
+          <p>{homelab.value} {homelab.label}, on the Ubuntu server I run at home. The status page is live.</p>
+        </div>
+        <div>
+          <h3><a href="/research">Research</a></h3>
+          <p>3 co-authored papers in peer-reviewed journals, from 5 years of research programming.</p>
+        </div>
+        <p class="go"><a href="/work">All projects</a><a href="/teaching">Teaching</a></p>
+      </div>
+      <Contact>Good night, Warsaw.<br /></Contact>
+    </section>
+  </main>
+
+  <Rail label="Languages and page settings">
+    <p>Languages used here</p>
+    <ul>{languages.map((language) => <li>{language}</li>)}</ul>
+  </Rail>
 </Base>
 
 <script>
-  import { mountVoxelHero } from '../scripts/voxel-hero';
-
-  const stage = document.querySelector<HTMLElement>('.stage');
-  if (stage) mountVoxelHero(stage);
+  import '../scripts/day/home';
 </script>
-
-<style define:vars={{ cols: portrait.cols }}>
-  /* The field of voxels sits behind the hero and runs edge to edge. */
-  .stage {
-    position: relative;
-    isolation: isolate;
-  }
-
-  .voxel-sky {
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-  }
-
-  .hero {
-    display: grid;
-    gap: var(--space-6);
-    padding-block-start: var(--space-6);
-  }
-
-  .hero-text {
-    display: grid;
-    gap: var(--space-4);
-    align-content: start;
-    min-inline-size: 0;
-    padding-block-end: var(--space-5);
-  }
-
-  /* 15vw keeps CHAUDHURY inside a 320px screen; above that the token wins. */
-  h1 {
-    font-size: min(var(--text-4xl), 15vw);
-    line-height: var(--text-4xl-line);
-    letter-spacing: var(--text-4xl-tracking);
-    text-transform: uppercase;
-  }
-
-  /* The system's justified two-line label. */
-  .tagline {
-    justify-self: start;
-    font-size: var(--text-sm);
-    line-height: var(--text-sm-line);
-    text-transform: uppercase;
-    text-align: justify;
-    text-align-last: justify;
-    hyphens: auto;
-  }
-
-  .lead {
-    font-size: var(--text-lg);
-    line-height: var(--text-lg-line);
-    letter-spacing: var(--text-lg-tracking);
-    max-inline-size: 30ch;
-    margin-block-start: var(--space-2);
-  }
-
-  .proof {
-    list-style: none;
-    padding: 0;
-    display: grid;
-  }
-
-  .proof li {
-    display: grid;
-    grid-template-columns: 2.75rem 1fr;
-    align-items: baseline;
-    gap: var(--space-3);
-    padding-block: var(--space-2);
-    border-block-start: 1px solid var(--color-border);
-  }
-
-  .value {
-    font-size: var(--text-lg);
-    line-height: var(--text-sm-line);
-    letter-spacing: var(--text-lg-tracking);
-  }
-
-  .proof li > div {
-    font-size: var(--text-sm);
-    line-height: var(--text-sm-line);
-  }
-
-  .proof p {
-    display: inline;
-    color: var(--color-text-muted);
-  }
-
-  .proof a {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-1);
-    white-space: nowrap;
-  }
-
-  .actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-3);
-  }
-
-  .button {
-    display: inline-flex;
-    align-items: center;
-    min-block-size: 44px;
-    padding-inline: var(--space-5);
-    border: 1px solid var(--color-text);
-    background: var(--color-bg);
-    text-decoration: none;
-    transition:
-      background-color var(--duration-fast) ease,
-      color var(--duration-fast) ease,
-      transform 160ms var(--ease-out);
-  }
-
-  .button.primary {
-    background: var(--color-accent);
-    color: var(--color-accent-contrast);
-  }
-
-  .button:active {
-    transform: scale(0.96);
-  }
-
-  /* Touch screens fire a hover on tap, which would leave the colours swapped. */
-  @media (hover: hover) and (pointer: fine) {
-    .button:hover {
-      background: var(--color-accent);
-      color: var(--color-accent-contrast);
-    }
-
-    .button.primary:hover {
-      background: var(--color-bg);
-      color: var(--color-text);
-    }
-  }
-
-  /* The portrait stands on the voxel band and runs to the page edge. Its width
-     is a whole number of pixels per voxel, so the canvas copy stays crisp. */
-  .hero :global(.portrait) {
-    --pitch: 2px;
-    justify-self: start;
-    align-self: end;
-    inline-size: calc(var(--cols) * var(--pitch));
-    max-inline-size: none;
-    block-size: auto;
-    margin-inline-start: calc(-1 * var(--gutter));
-  }
-
-  /* Programming languages: the biggest type on the page after the name. */
-  .languages {
-    list-style: none;
-    padding: 0;
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-1) var(--space-5);
-    font-size: var(--text-2xl);
-    line-height: var(--text-2xl-line);
-    letter-spacing: var(--text-2xl-tracking);
-  }
-
-  .skills {
-    margin-block-start: var(--space-7);
-  }
-
-  .skills-body {
-    display: grid;
-    gap: var(--space-4);
-  }
-
-  .tools {
-    margin: var(--space-4) 0 0;
-    display: grid;
-    gap: var(--space-4);
-  }
-
-  .tools div {
-    display: grid;
-    align-content: start;
-    gap: var(--space-1);
-  }
-
-  .tools dd {
-    margin: 0;
-  }
-
-  /* 110 voxels at 3px need 330px; below 360px wide that no longer fits. */
-  @media (min-width: 22.5rem) {
-    .hero :global(.portrait) {
-      --pitch: 3px;
-    }
-  }
-
-  @media (min-width: 30rem) {
-    .hero :global(.portrait) {
-      --pitch: 4px;
-    }
-  }
-
-  @media (min-width: 48rem) {
-    /* Larger size, but body line-height: the lead can wrap to three lines. */
-    .lead {
-      font-size: var(--text-xl);
-      line-height: var(--text-lg-line);
-      letter-spacing: var(--text-xl-tracking);
-    }
-
-    .tools {
-      grid-template-columns: repeat(2, 1fr);
-    }
-  }
-
-  @media (min-width: 60rem) {
-    .hero {
-      grid-template-columns: 1fr 1fr;
-      column-gap: var(--space-6);
-    }
-
-    .hero-text {
-      grid-column: 2;
-      grid-row: 1;
-    }
-
-    .hero :global(.portrait) {
-      grid-column: 1;
-      grid-row: 1;
-    }
-  }
-
-  @media (min-width: 76rem) {
-    .hero :global(.portrait) {
-      --pitch: 5px;
-    }
-  }
-
-  @media (min-width: 100rem) {
-    .hero :global(.portrait) {
-      --pitch: 6px;
-    }
-  }
-</style>

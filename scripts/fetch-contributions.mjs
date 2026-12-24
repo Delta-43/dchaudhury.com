@@ -1,4 +1,4 @@
-// Saves Delta's public GitHub contribution calendar to src/data/contributions.json.
+// Saves Delta's GitHub contributions per week to src/data/contributions.json.
 // The site reads that file at build time, so the browser never calls GitHub.
 //
 // Usage: GITHUB_TOKEN=<token> pnpm contributions   (falls back to `gh auth token`)
@@ -6,6 +6,7 @@ import { execSync } from 'node:child_process';
 import { writeFileSync } from 'node:fs';
 
 const LOGIN = 'Delta-43';
+const WEEKS = 20;
 const OUT = new URL('../src/data/contributions.json', import.meta.url);
 
 const token = process.env.GITHUB_TOKEN ?? execSync('gh auth token', { encoding: 'utf8' }).trim();
@@ -13,10 +14,7 @@ const token = process.env.GITHUB_TOKEN ?? execSync('gh auth token', { encoding: 
 const query = `query ($login: String!) {
   user(login: $login) {
     contributionsCollection {
-      contributionCalendar {
-        totalContributions
-        weeks { contributionDays { date contributionCount } }
-      }
+      contributionCalendar { weeks { contributionDays { date contributionCount } } }
     }
   }
 }`;
@@ -29,18 +27,13 @@ const res = await fetch('https://api.github.com/graphql', {
 if (!res.ok) throw new Error(`GitHub returned ${res.status}`);
 
 const json = await res.json();
-const calendar = json.data.user.contributionsCollection.contributionCalendar;
-const days = calendar.weeks
-  .flatMap((week) => week.contributionDays)
-  .map((day) => [day.date, day.contributionCount]);
+const today = new Date().toISOString().slice(0, 10);
+// Whole weeks only, Sunday to Saturday, as GitHub counts them.
+const weeks = json.data.user.contributionsCollection.contributionCalendar.weeks
+  .map((week) => week.contributionDays)
+  .filter((days) => days.length === 7 && days[6].date < today)
+  .slice(-WEEKS)
+  .map((days) => [days[0].date, days.reduce((sum, day) => sum + day.contributionCount, 0)]);
 
-const data = {
-  source: `https://github.com/${LOGIN}`,
-  total: calendar.totalContributions,
-  from: days[0][0],
-  to: days.at(-1)[0],
-  days,
-};
-
-writeFileSync(OUT, `${JSON.stringify(data)}\n`);
-console.log(`Saved ${days.length} days (${data.from} to ${data.to}), ${data.total} contributions.`);
+writeFileSync(OUT, `${JSON.stringify({ source: `https://github.com/${LOGIN}`, weeks })}\n`);
+console.log(`Saved ${weeks.length} weeks, from ${weeks[0][0]}.`);

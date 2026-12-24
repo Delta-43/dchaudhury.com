@@ -1,7 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
-import Base from '../layouts/Base.astro';
-import Icon from '../components/Icon.astro';
+import Page from '../layouts/Page.astro';
 import { site } from '../lib/site';
 
 const byOrder = <T extends { data: { order: number } }>(a: T, b: T) => a.data.order - b.data.order;
@@ -9,156 +8,100 @@ const publications = (await getCollection('publications')).sort(byOrder);
 const talks = (await getCollection('talks')).sort(byOrder);
 
 const ME = 'Chaudhury D';
-const splitAuthors = (authors: string) => {
+const split = (authors: string) => {
   const [before, after = ''] = authors.split(ME);
-  // Close the author list with one full stop, even when it ends in "et al."
+  // One full stop at the end, also when the list ends in "et al."
   return { before, after: after.endsWith('.') ? after : `${after}.` };
 };
-
-const awards = [
-  { title: "Director's Award for Distinguished Publication 2024", detail: 'Nencki Institute, Feb 2025, for the Cell Stem Cell paper' },
-  { title: 'Best Poster Award, Computational Neuroscience', detail: '12th Neuronus Neuroscience Forum, Jagiellonian University, Oct 2022' },
-  { title: 'Shri Rajagopal Memorial IT Wizard Gold Star Award 2018–2020', detail: 'IBAB, May 2021' },
-];
+const figure = 'https://doi.org/10.1016/j.stem.2024.12.011';
+const licence = 'https://creativecommons.org/licenses/by/4.0/';
 ---
 
-<Base
+<Page
   title="Research"
   description="Research by Debadeep Chaudhury: 3 co-authored papers, 3 conference presentations and 5 years of research programming on multi-terabyte sequencing data."
+  picture="research"
 >
-  <div class="page-head wrap">
-    <h1>Research</h1>
-    <p class="lead">5 years of research programming as a bioinformatician, in Bengaluru, Berlin and Warsaw.</p>
-  </div>
+  <Fragment slot="caption">Astrocytes from <a href={figure}>our 2025 paper</a>, turned into pixels</Fragment>
 
-  <div class="wrap">
-    <section class="section" aria-labelledby="about">
-      <h2 id="about">The work</h2>
-      <div class="prose">
+  <section data-light>
+    <div class="panel">
+      <h1>Research</h1>
+      <p class="lead">
+        5 years of research programming: pipelines and databases for multi-terabyte sequencing data, in Warsaw, Berlin
+        and Bengaluru.
+      </p>
+      <p>
+        The question was how gene regulation changed in human evolution. We compared astrocytes, a kind of brain cell,
+        grown from human, chimpanzee and rhesus macaque stem cells. They are the cells behind these words.
+      </p>
+      <p class="go"><a href={site.profiles.scholar}>Google Scholar</a><a href={site.profiles.orcid}>ORCID</a></p>
+    </div>
+  </section>
+
+  <section class="item">
+    <div class="panel list">
+      <h2>Where I worked</h2>
+      <div>
+        <h3>Nencki Institute, Warsaw</h3>
+        <p class="cap">Bioinformatician, Doctoral Researcher · 2021 – 2025</p>
         <p>
-          I was a Bioinformatician, Doctoral Researcher at the Nencki Institute in Warsaw (2021 – 2025). I compared
-          astrocytes, a kind of brain cell, grown from human, chimpanzee and rhesus macaque stem cells. The question was
-          how gene regulation and 3D genome organisation changed in human evolution.
-        </p>
-        <p>
-          I built the pipelines and in-house databases for multi-terabyte sequencing data, and a pipeline that separates
-          the data of several species grown together in one culture. I also supervised 4 interns.
-        </p>
-        <p>
-          Before that, I analysed yeast genomics data at JNCASR in Bengaluru (2020 – 2021). In Oct – Nov 2024 I was a
-          doctoral intern at the Max Planck Institute for Molecular Genetics in Berlin, integrating single-cell data across
-          species.
+          I built the pipelines and in-house databases for the lab's sequencing data, and a pipeline that separates the
+          data of several species grown together in one culture. I also supervised 4 interns.
         </p>
       </div>
-    </section>
+      <div>
+        <h3>Max Planck Institute for Molecular Genetics, Berlin</h3>
+        <p class="cap">Doctoral Intern · Oct – Nov 2024</p>
+        <p>I integrated single-cell data across species.</p>
+      </div>
+      <div>
+        <h3>JNCASR, Bengaluru</h3>
+        <p class="cap">Junior Research Fellow (Bioinformatician) · 2020 – 2021</p>
+        <p>I analysed yeast genomics data.</p>
+      </div>
+    </div>
+  </section>
 
-    <section class="section" aria-labelledby="papers">
-      <h2 id="papers">Papers</h2>
-      <ol class="rows">
-        {
-          publications.map(({ data }) => {
-            const { before, after } = splitAuthors(data.authors);
-            return (
-              <li>
-                <p class="label muted">
-                  {data.journal} · {data.year}
-                </p>
-                <h3>{data.title}</h3>
-                <p class="muted">
-                  {before}
-                  <span class="me">{ME}</span>
-                  {after} <i>{data.journal}</i>
-                  {data.volume && <> {data.volume}</>}.
-                </p>
-                {data.note && <p>{data.note}</p>}
-                {(data.doi || data.preprint) && (
-                  <ul class="links">
-                    {data.doi && (
-                      <li>
-                        <a href={`https://doi.org/${data.doi}`}>
-                          doi:{data.doi}
-                          <Icon name="arrow-up-right" />
-                        </a>
-                      </li>
-                    )}
-                    {data.preprint && (
-                      <li>
-                        <a href={data.preprint.href}>
-                          Preprint: {data.preprint.label}
-                          <Icon name="arrow-up-right" />
-                        </a>
-                      </li>
-                    )}
-                  </ul>
-                )}
-              </li>
-            );
-          })
-        }
-      </ol>
-    </section>
+  <section class="item" data-light>
+    <div class="panel list">
+      <h2>3 papers</h2>
+      {
+        publications.map(({ data }) => {
+          const { before, after } = split(data.authors);
+          return (
+            <div>
+              <p class="cap">{data.journal} · {data.year}</p>
+              <h3><a href={`https://doi.org/${data.doi}`}>{data.title}</a></h3>
+              <p class="authors">{before}<mark>{ME}</mark>{after}</p>
+              {data.note && <p>{data.note}.</p>}
+            </div>
+          );
+        })
+      }
+    </div>
+  </section>
 
-    <section class="section" aria-labelledby="talks">
-      <h2 id="talks">Conference presentations</h2>
-      <ul class="rows">
-        {
-          talks.map(({ data }) => {
-            const { before, after } = splitAuthors(data.authors);
-            return (
-              <li>
-                <p class="label muted">
-                  {data.event} · {data.date}
-                </p>
-                <h3>{data.title}</h3>
-                <p class="muted">
-                  {before}
-                  <span class="me">{ME}</span>
-                  {after} {data.place}.
-                </p>
-                {data.award && <p>{data.award}</p>}
-              </li>
-            );
-          })
-        }
-      </ul>
-    </section>
-
-    <section class="section" aria-labelledby="awards">
-      <h2 id="awards">Awards</h2>
-      <ul class="rows">
-        {
-          awards.map((award) => (
-            <li>
-              <h3>{award.title}</h3>
-              <p class="muted">{award.detail}</p>
-            </li>
-          ))
-        }
-      </ul>
-    </section>
-
-    <section class="section" aria-labelledby="profiles">
-      <h2 id="profiles">Profiles</h2>
-      <ul class="links">
-        <li>
-          <a href={site.profiles.orcid}>ORCID <Icon name="arrow-up-right" /></a>
-        </li>
-        <li>
-          <a href={site.profiles.scholar}>Google Scholar <Icon name="arrow-up-right" /></a>
-        </li>
-      </ul>
-    </section>
-  </div>
-</Base>
-
-<style>
-  .prose {
-    display: grid;
-    gap: var(--space-4);
-    max-inline-size: var(--measure);
-  }
-
-  .me {
-    color: var(--color-text);
-  }
-</style>
+  <section class="item" data-light>
+    <div class="panel list">
+      <h2>3 presentations</h2>
+      {
+        talks.map(({ data }) => {
+          const { before, after } = split(data.authors);
+          return (
+            <div>
+              <p class="cap">{data.event}, {data.place} · {data.date}</p>
+              <h3>{data.title}</h3>
+              <p class="authors">{before}<mark>{ME}</mark>{after}</p>
+              {data.award && <p>{data.award}.</p>}
+            </div>
+          );
+        })
+      }
+      <p class="cap">
+        About the picture: human, chimpanzee and macaque astrocytes, from Figure 1B of Ciuba et al., <a href={figure}>Cell
+        Stem Cell 2025</a>, under <a href={licence}>CC BY 4.0</a>. I cropped the photographs and turned them into pixels.
+      </p>
+    </div>
+  </section>
+</Page>

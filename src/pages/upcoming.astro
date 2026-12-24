@@ -1,0 +1,26 @@
+---
+import Page from '../layouts/Page.astro';
+import Project from '../components/Project.astro';
+import { projects } from '../lib/projects';
+
+const list = projects('upcoming');
+const lights = [0, 2];
+---
+
+<Page
+  title="Upcoming"
+  description="What Debadeep Chaudhury is building now: Warsaw in Numbers, the game 401 Breach and a Raspberry Pi kernel in Rust."
+  picture="upcoming"
+  caption="A building site at the edge of Warsaw"
+>
+  <section data-light>
+    <div class="panel">
+      <h1>Upcoming</h1>
+      <p class="lead">What I'm building now. None of it is finished, so there is nothing to try yet.</p>
+      <ul class="index">
+        {list.map(({ id, data }) => <li><a href={`#${id}`}>{data.title}</a><span>{data.languages.join(', ')}</span></li>)}
+      </ul>
+    </div>
+  </section>
+  {list.map((entry, i) => <Project entry={entry} light={lights.includes(i)} />)}
+</Page>

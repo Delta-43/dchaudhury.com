@@ -1,0 +1,45 @@
+---
+// The header of every page: the logo, the name and the menu.
+import { Image } from 'astro:assets';
+import logo from '../assets/logo.png';
+import chevron from '../icons/chevron-down.svg?raw';
+import { pages } from '../lib/site';
+
+interface Props {
+  home?: string;
+}
+
+const { home = '/' } = Astro.props;
+const path = Astro.url.pathname.replace(/\.html$/, '');
+const current = (href: string) => (path.startsWith(href) ? 'page' : undefined);
+// These stay in view on every screen. The rest is under More.
+const [work, cv] = ['/work', '/cv'].map((href) => pages.find((page) => page.href === href)!);
+const more = pages.filter((page) => page !== work && page !== cv);
+---
+
+<header class="bar">
+  <a class="home" href={home}>
+    <Image src={logo} alt="" width={32} height={32} densities={[1, 2, 3]} loading="eager" />
+    <span class="name"><span>Debadeep</span> <span>Chaudhury</span></span>
+  </a>
+  <nav aria-label="Main">
+    <a href={work!.href} aria-current={current(work!.href)}>{work!.label}</a>
+    <button id="more-button" type="button" popovertarget="more-pages" class:list={{ here: more.some(({ href }) => current(href)) }}>
+      <span>More</span><Fragment set:html={chevron} />
+    </button>
+    <ul id="more-pages" class="index" popover>
+      {
+        more.map(({ href, label, about }) => (
+          <li>
+            <a href={href} aria-current={current(href)}>
+              {label}
+            </a>
+            <span>{about}</span>
+          </li>
+        ))
+      }
+    </ul>
+    <a href={cv!.href} aria-current={current(cv!.href)}>{cv!.label}</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>

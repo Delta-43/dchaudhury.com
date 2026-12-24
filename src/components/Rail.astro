@@ -1,0 +1,19 @@
+---
+// The bar at the bottom: something about the picture, then the page settings.
+interface Props {
+  label: string;
+}
+
+const { label } = Astro.props;
+---
+
+<aside id="rail" aria-label={label}>
+  <slot />
+  <fieldset id="page">
+    <legend>Page colour</legend>
+    <label><input type="radio" name="page" value="day" checked /><span>Day</span></label>
+    <label><input type="radio" name="page" value="white" /><span>White</span></label>
+    <label><input type="radio" name="page" value="black" /><span>Black</span></label>
+  </fieldset>
+  <button id="pause" type="button">Pause<span>&nbsp;motion</span></button>
+</aside>

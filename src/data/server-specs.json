@@ -1,5 +1,5 @@
 {
-  "checked": "10 Oct 2026",
+  "checked": "24 Dec 2026",
   "build": "ADAX Delta W8PC4590ES",
   "sections": [
     {
@@ -136,36 +136,20 @@
       "id": "graphics",
       "title": "Graphics",
       "origin": "fitted",
-      "name": "Radeon R7 250, 2 GB",
-      "note": "A low-end card from Gigabyte (GV-R725OC-2GI, revision 3.0). Its memory is DDR3, not GDDR5. The monitor connects to it.",
+      "name": "GeForce RTX 3070, 8 GB",
+      "note": "A Gigabyte card that runs my local AI models, one at a time. I limit it to 160 W, because it gets hot in a closed case.",
       "rows": [
         [
-          "Chip",
-          "AMD Cape Verde, 28 nm, 512 stream processors"
-        ],
-        [
-          "Core clock",
-          "720 MHz"
-        ],
-        [
           "Memory",
-          "2 GB DDR3, 128-bit bus, about 25.6 GB/s"
+          "8 GB"
         ],
         [
           "Interface",
-          "PCIe 3.0 x16"
+          "PCIe 3.0 x16, the limit of this board"
         ],
         [
-          "Outputs",
-          "2 × DVI-D, HDMI, VGA"
-        ],
-        [
-          "Power",
-          "From the slot only"
-        ],
-        [
-          "Size",
-          "203 × 135 × 35 mm"
+          "Power limit",
+          "160 W, set at boot. The default is 270 W"
         ]
       ]
     },
@@ -211,53 +195,33 @@
     {
       "id": "power",
       "title": "Power supply",
-      "origin": "original",
-      "name": "300 W Power Man",
-      "note": "An In Win unit rated 80 PLUS Bronze. The graphics card draws from the slot only, so it needs no extra power lead.",
+      "origin": "fitted",
+      "name": "600 W be quiet! Pure Power 11 CM",
+      "note": "Rated 80 PLUS Gold. The graphics card needs far more power than the original 300 W unit was made for.",
       "rows": [
         [
-          "Brand",
-          "Power Man (In Win)"
-        ],
-        [
           "Output",
-          "300 W, 80 PLUS Bronze"
+          "600 W, 80 PLUS Gold"
         ],
         [
-          "+12 V rails",
-          "11 A and 8 A, 228 W combined"
-        ],
-        [
-          "+5 V and +3.3 V",
-          "103 W combined"
+          "Cables",
+          "Modular"
         ]
       ]
     },
     {
       "id": "case",
       "title": "Case",
-      "origin": "original",
-      "name": "Compact micro-ATX tower",
-      "note": "The case that came with the build. I haven't measured the clearance for longer cards.",
+      "origin": "fitted",
+      "name": "AeroCool Rift",
+      "note": "One fan at the front and one at the back.",
       "rows": [
         [
-          "Form factor",
-          "Micro-ATX tower"
-        ],
-        [
-          "Drive bays",
-          "Tool-less drive cage"
-        ],
-        [
           "Cooling",
-          "Mesh side vent"
-        ],
-        [
-          "Power supply",
-          "Mounted at the top rear"
+          "One front intake fan, one rear exhaust fan"
         ]
       ]
     }
   ],
-  "sources": "Read from the machine on 10 Oct 2026, and checked against the Intel, MSI and Gigabyte specification pages."
+  "sources": "Read from the machine on 24 Dec 2026. The case and power supply are from my own notes."
 }

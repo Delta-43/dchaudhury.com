@@ -6,6 +6,9 @@ retry_wait_time = 5
 timeout = 20
 max_concurrency = 8
 
+# The site's own addresses are checked on the build, because a new page is not live yet.
+remap = ['^https://dchaudhury\.com/ http://127.0.0.1:8787/']
+
 # 429 means "slow down", not "gone".
 accept = ["200..=299", "429"]
 

@@ -1,0 +1,35 @@
+---
+import Page from '../layouts/Page.astro';
+import Project from '../components/Project.astro';
+import { projects } from '../lib/projects';
+
+const list = projects('hackathon');
+const results: Record<string, string> = {
+  pomyslownik: 'Top 5 in track',
+  'find-your-way': 'Top 10 in track',
+  gdziezamieszkac: 'Top 10 in track',
+  'ft-warsawstories': '3rd place',
+  arbor: '1st in track, 2nd overall',
+};
+// Night falls, the hall opens, and the next day starts.
+const lights = [0, 2];
+---
+
+<Page
+  title="Hackathons"
+  description="Five hackathons in 2026 by Debadeep Chaudhury, as team manager in all five: projects, results, demos and code."
+  picture="arena"
+  caption="Tauron Arena, Kraków, where HackYeah 2026 took place"
+  lastLight
+>
+  <section data-light>
+    <div class="panel">
+      <h1>Hackathons</h1>
+      <p class="lead">Five in 2026. I managed the team in all five, and worked on the backend each time.</p>
+      <ul class="index">
+        {list.map(({ id, data }) => <li><a href={`#${id}`}>{data.title}</a><span>{results[id]}</span></li>)}
+      </ul>
+    </div>
+  </section>
+  {list.map((entry, i) => <Project entry={entry} light={lights.includes(i)} />)}
+</Page>

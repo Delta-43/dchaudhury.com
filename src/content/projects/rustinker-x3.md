@@ -1,6 +1,6 @@
 ---
 title: RustInker-X3
-order: 10
+order: 14
 dates: Oct – Nov 2026
 event: Open source, v0.1.1
 summary: "Rust firmware that turns the Xteink X3 e-reader into an offline article reader and a Magic: The Gathering token display, fed from my own server."
