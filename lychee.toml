@@ -17,4 +17,8 @@ exclude = [
   '^https://(www\.)?linkedin\.com/',
   # Google Scholar answers requests from CI servers with 403.
   '^https://scholar\.google\.com/',
+  # ORCID answers automated requests with 403.
+  '^https://orcid\.org/',
+  # Nature, where these DOIs lead, answers automated requests with 503.
+  '^https://doi\.org/10\.1038/',
 ]
