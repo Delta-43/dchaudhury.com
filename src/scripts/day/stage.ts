@@ -15,6 +15,7 @@ export const portrait = matchMedia('(max-width: 759px), (max-width: 1020px) and 
 export async function play(make: (colour: () => PageColour, redraw: () => void) => Act) {
   const root = document.documentElement;
   const header = document.querySelector<HTMLElement>('.bar')!;
+  const rail = document.querySelector<HTMLElement>('#rail')!;
   const pause = document.querySelector<HTMLButtonElement>('#pause')!;
   const radios = [...document.querySelectorAll<HTMLInputElement>('input[name="page"]')];
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
@@ -44,7 +45,7 @@ export async function play(make: (colour: () => PageColour, redraw: () => void) 
         const view = portrait.matches ? tallest.offsetHeight : root.clientHeight;
         const wanted = [root.clientWidth, view, field.top, portrait.matches, devicePixelRatio].join();
         if (wanted !== size) {
-          await field.resize(root.clientWidth, view - field.top, portrait.matches);
+          await field.resize(root.clientWidth, view - field.top, portrait.matches, rail.offsetHeight);
           if (portrait.matches) tear(field.cell);
           size = wanted;
         }

@@ -623,17 +623,16 @@ h3 {
   line-height: 1.4;
 }
 
-.parts {
-  display: grid;
-  gap: 18px;
-  padding: 0;
-  list-style: none;
+/* A spec card: one line for each part */
+.panel .specs {
+  gap: 0;
+  font-size: var(--text-base);
 }
 
-.parts p:last-child {
-  margin-block-start: 4px;
-  font-size: var(--text-detail);
-  line-height: 1.5;
+.panel .specs div {
+  grid-template-columns: 112px 1fr;
+  padding-block: 10px;
+  border-block-start: 1px solid var(--color-border);
 }
 
 .authors {

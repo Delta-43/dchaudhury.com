@@ -62,6 +62,8 @@ export class Field {
   height = 0;
   cell = 3;
   narrow = false;
+  /** Creatures and screenshots stand in this drawing, at places made for its own crop. */
+  protected readonly staged: boolean = false;
   /** Height of the header above the canvas, in CSS pixels. */
   top = 0;
   clock = 3;
@@ -150,12 +152,20 @@ export class Field {
   }
 
   /** The drawing has to cover the page both ways. Cells grow until it does. */
-  async resize(cssWidth: number, cssHeight: number, narrow: boolean) {
+  /** `covered` is what the bottom bar hides on an upright screen. */
+  async resize(cssWidth: number, cssHeight: number, narrow: boolean, covered = 0) {
+    const whole = narrow && !this.staged;
     let cell = 2;
-    while (cssWidth / cell > 640 || cssHeight / cell > 436) cell++;
+    if (whole) {
+      // The small drawing, just tall enough for the screen: it shows the most of the picture's width.
+      cssHeight -= covered;
+      cell = Math.max(2, cssHeight / 350);
+    } else if (narrow && cssWidth < 760) {
+      cell = Math.max(2, cssHeight / 428);
+    } else while (cssWidth / cell > 640 || cssHeight / cell > 436) cell++;
     const w = Math.ceil(cssWidth / cell);
     const h = Math.ceil(cssHeight / cell);
-    const large = w > 512 || h > 348;
+    const large = !whole && (w > 512 || h > 348);
     const count = 1 + Math.max(...this.picture.lights.map((l) => l.map ?? 0));
     const ready = await Promise.all(Array.from({ length: count }, (_, i) => this.read(mapUrl(this.name, i, large))));
     this.cell = cell;

@@ -17,11 +17,18 @@ const large = maps.map((map) => mapUrl(picture, map, true));
 ---
 
 {[paletteUrl(picture), ...also].map((href) => <link rel="preload" as="image" href={href} />)}
-<script is:inline define:vars={{ small, large }}>
-  const height = innerHeight - 52;
+<script is:inline define:vars={{ small, large, staged: picture === 'warsaw' }}>
+  const upright = matchMedia('(max-width: 759px), (max-width: 1020px) and (orientation: portrait)').matches;
+  // The window without a phone's address bar, as the drawing measures it.
+  const tallest = document.documentElement.appendChild(document.createElement('div'));
+  tallest.style.cssText = 'position:absolute;height:100lvh;visibility:hidden';
+  const height = (upright ? tallest.offsetHeight : innerHeight) - 52;
+  tallest.remove();
+  const whole = upright && !staged;
   let cell = 2;
-  while (innerWidth / cell > 640 || height / cell > 436) cell++;
-  for (const href of innerWidth / cell > 512 || height / cell > 348 ? large : small) {
+  if (upright && innerWidth < 760) cell = Math.max(2, height / 428);
+  else while (innerWidth / cell > 640 || height / cell > 436) cell++;
+  for (const href of !whole && (innerWidth / cell > 512 || height / cell > 348) ? large : small) {
     document.head.append(Object.assign(document.createElement('link'), { rel: 'preload', as: 'image', href }));
   }
 </script>

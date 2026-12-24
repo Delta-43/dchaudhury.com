@@ -44,6 +44,7 @@ interface Blit {
 export class Scene extends Field {
   /** The lowest row that the words of this section reach. */
   wordsEnd = 0;
+  protected override readonly staged = true;
 
   private rubble!: Float32Array;
   private atlas!: ImageData;
