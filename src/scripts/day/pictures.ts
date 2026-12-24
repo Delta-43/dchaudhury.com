@@ -52,10 +52,10 @@ export const pictures = {
   upcoming: {
     lights: [{ fog: 1 }, { fog: 0.5 }, {}],
     focus: 0.66,
-    keep: -0.12,
+    keep: 0.5,
     mist: [206, 206, 212],
   },
-  homelab: { lights: [{ dark: true }, { dark: true }, { dark: true }], focus: 0.6, keep: 0.6, pulse: 1.8 },
+  homelab: { lights: [{ dark: true }, { dark: true }, { dark: true }], focus: 0.6, keep: 0.6, pulse: 0.8 },
   research: {
     lights: [{ dark: true }, { map: 1, dark: true }, { map: 2, dark: true }],
     focus: 0.62,
